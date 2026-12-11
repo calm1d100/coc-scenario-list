@@ -22,10 +22,13 @@ function chipButtons(el, values, set) {
 }
 
 function playerRange(s) {
-  const nums = String(s.players || "").match(/\d+/g)?.map(Number) || [];
+  const text = String(s.players || "");
+  if (/複数人可|人数可変|可変/.test(text)) return { min: 1, max: Infinity };
+  const nums = text.match(/\d+/g)?.map(Number) || [];
   if (!nums.length) return null;
-  const openEnded = nums.length === 1 && /〜|~|以上/.test(String(s.players));
-  return { min: Math.min(...nums), max: openEnded ? Infinity : Math.max(...nums) };
+  const openEnded = nums.length === 1 && /〜|~|以上/.test(text);
+  const min = /タイマン可能/.test(text) ? 1 : Math.min(...nums);
+  return { min, max: openEnded ? Infinity : Math.max(...nums) };
 }
 function matchesPlayer(s, filter) {
   const range = playerRange(s);

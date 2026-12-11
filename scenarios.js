@@ -29,7 +29,7 @@ const SCENARIOS = [
     "lost": "中",
     "tags": [
       "秘匿あり",
-      "3章キャンペーン"
+      "キャンペーン"
     ],
     "summary": "◆1話「陸へ上がった河童」\n◆2話「慌てる蟹は穴へ入れぬ」\n◆3話「鰐の空涙」",
     "images": [
@@ -47,7 +47,7 @@ const SCENARIOS = [
     "time": "50時間〜",
     "tags": [
       "秘匿あり",
-      "3章キャンペーン"
+      "キャンペーン"
     ],
     "summary": "◆1章「秋晴れの文化祭」\n◆2話「出席番号8番」\n◆3話「星屑達の子守唄」",
     "link": "https://tl45.booth.pm/items/8296951"
@@ -105,7 +105,7 @@ const SCENARIOS = [
     "stage": "現代日本・とある街",
     "age": "全年齢",
     "tags": [
-      "8章キャンペーン"
+      "続編"
     ],
     "link": "https://tl45.booth.pm/items/5185495",
     "summary": "◆Ep.1「柳の下の泥鰌たち」\n◆Ep.2「一淵両鮫ならずとも」\n◆Ep.3「狐が死して兎泣く」\n◆Ep.4「犬が西向きゃ尾は東」\n◆Ep.5「竜の雲を得る如し」\n◆Ep.6「猿猴月取る合戦場」\n◆Ep.7「蛙が鳴くと雨が降る」\n◆Ep.8「雲雀が高く登ると晴れ」"
@@ -118,9 +118,7 @@ const SCENARIOS = [
     "stage": "現代",
     "lost": "低",
     "tags": [
-      "タイマン",
-      "クローズド",
-      "コメディ"
+      "タイマン"
     ],
     "summary": "「今日が今日であるうちに - weekdays -」収録",
     "link": "https://tl45.booth.pm/items/8805849"
@@ -133,9 +131,7 @@ const SCENARIOS = [
     "stage": "現代",
     "lost": "低",
     "tags": [
-      "タイマン",
-      "クローズド",
-      "パニックホラー"
+      "タイマン"
     ],
     "summary": "「今日が今日であるうちに - weekdays -」収録",
     "link": "https://tl45.booth.pm/items/8805849"
@@ -148,9 +144,7 @@ const SCENARIOS = [
     "stage": "現代",
     "lost": "中",
     "tags": [
-      "タイマン",
-      "クローズド",
-      "SF"
+      "タイマン"
     ],
     "summary": "「今日が今日であるうちに - weekdays -」収録",
     "link": "https://tl45.booth.pm/items/8805849"
@@ -163,9 +157,7 @@ const SCENARIOS = [
     "stage": "時代問わず",
     "lost": "低",
     "tags": [
-      "タイマン",
-      "シティ",
-      "ファンタジー"
+      "タイマン"
     ],
     "summary": "「今日が今日であるうちに - weekdays -」収録",
     "link": "https://tl45.booth.pm/items/8805849"
@@ -178,9 +170,7 @@ const SCENARIOS = [
     "stage": "現代",
     "lost": "中",
     "tags": [
-      "タイマン",
-      "シティ",
-      "追走劇"
+      "タイマン"
     ],
     "summary": "「今日が今日であるうちに - weekdays -」収録",
     "link": "https://tl45.booth.pm/items/8805849"
@@ -250,7 +240,7 @@ const SCENARIOS = [
   {
     "title": "お地蔵さんは呼んでいる",
     "author": "4.5トルコリラ / CALM",
-    "players": "人数可変",
+    "players": "複数人可",
     "time": "2時間〜",
     "stage": "現代日本",
     "skills": "目星",
@@ -278,7 +268,7 @@ const SCENARIOS = [
     "age": "全年齢",
     "tags": [
       "秘匿あり",
-      "3章キャンペーン"
+      "キャンペーン"
     ],
     "summary": "◆「チャルディーニの法則」\n◆「チャルディーニの法則2　~新たなライバル！？うるせえ 俺が 婚約者だ~」\n◆「チャルディーニの法則3　~1.5%の茶番要素と98.5%の宇宙的恐怖~」",
     "link": "https://tl45.booth.pm/items/1713895"
@@ -298,7 +288,7 @@ const SCENARIOS = [
   {
     "title": "エリファス・レヴィの優雅なお茶会",
     "author": "4.5トルコリラ / CALM",
-    "players": "2PL以上（タイマン可能）",
+    "players": "複数人可",
     "time": "1時間〜",
     "stage": "いつでもどこでも",
     "skills": "聞き耳・高DEX",

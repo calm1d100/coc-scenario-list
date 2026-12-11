@@ -48,7 +48,24 @@ footer{padding:36px 20px 44px;color:var(--muted);font-size:.85em;text-align:cent
 .modal-close{position:absolute;top:10px;right:10px;z-index:1;width:36px;height:36px;
   border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);
   font-size:1.2rem;cursor:pointer;line-height:1}
-.modal-image{width:100%;display:block}
+.gallery{position:relative;margin-top:16px}
+.gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  border:1px solid var(--line);border-radius:12px;background:#f7f5f7;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-track img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:contain;
+  scroll-snap-align:start;display:block}
+.gallery-nav{position:absolute;top:calc(50% - 18px);width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);
+  font-size:1.35rem;line-height:1;cursor:pointer;padding:0}
+.gallery-nav.prev{left:10px}.gallery-nav.next{right:10px}
+.gallery-nav[hidden]{display:none}
+.gallery-count{position:absolute;right:12px;bottom:26px;margin:0;padding:1px 9px;border-radius:999px;
+  background:rgba(74,64,72,.62);color:#fff;font-size:.78em;line-height:1.6}
+.gallery-dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
+.gallery-dots button{width:8px;height:8px;border-radius:50%;border:none;padding:0;
+  background:#ddd3da;cursor:pointer}
+.gallery-dots button[aria-current="true"]{background:var(--accent)}
 .modal-body{padding:22px 24px 26px}
 .modal-body h2{margin:0 40px 4px 0;font-size:1.3rem;line-height:1.45}
 .specs{display:grid;grid-template-columns:7em 1fr;gap:6px 14px;margin:18px 0;

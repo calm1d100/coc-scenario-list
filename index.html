@@ -34,11 +34,17 @@
   <div class="modal-backdrop" data-close></div>
   <article class="modal-card">
     <button class="modal-close" type="button" data-close aria-label="閉じる">×</button>
-    <img id="modalImage" class="modal-image" alt="" hidden>
     <div class="modal-body">
       <h2 id="modalTitle"></h2>
       <p id="modalAuthor" class="author"></p>
       <div id="modalTags" class="chips"></div>
+      <div id="gallery" class="gallery" hidden>
+        <div id="galleryTrack" class="gallery-track"></div>
+        <button id="galleryPrev" class="gallery-nav prev" type="button" aria-label="前の画像">‹</button>
+        <button id="galleryNext" class="gallery-nav next" type="button" aria-label="次の画像">›</button>
+        <p id="galleryCount" class="gallery-count" aria-live="polite"></p>
+        <div id="galleryDots" class="gallery-dots"></div>
+      </div>
       <dl id="modalSpecs" class="specs"></dl>
       <p id="modalSummary" class="summary"></p>
       <a id="modalLink" class="link-button" target="_blank" rel="noopener" hidden>頒布ページへ</a>

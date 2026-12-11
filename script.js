@@ -60,8 +60,9 @@ function render() {
   $("empty").hidden = list.length > 0;
   $("cards").innerHTML = list.map((s) => {
     const i = SCENARIOS.indexOf(s);
-    const visual = s.image
-      ? `<img src="${esc(s.image)}" alt="" loading="lazy">`
+    const thumb = (s.images && s.images[0]) || s.image;
+    const visual = thumb
+      ? `<img src="${esc(thumb)}" alt="" loading="lazy">`
       : `<span class="placeholder" aria-hidden="true">${esc((s.title || "?").slice(0, 1))}</span>`;
     return `<button class="card" type="button" data-index="${i}">${visual}
       <span class="card-body" style="display:block">
@@ -88,12 +89,39 @@ function openModal(s) {
   $("modalSpecs").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
   $("modalSpecs").hidden = !rows.length;
   $("modalSummary").textContent = s.summary || "";
-  const img = $("modalImage");
-  img.hidden = !s.image; if (s.image) img.src = s.image;
+  setupGallery(s.images && s.images.length ? s.images : (s.image ? [s.image] : []));
   const link = $("modalLink");
   link.hidden = !s.link; if (s.link) link.href = s.link;
   $("modal").hidden = false;
   document.body.style.overflow = "hidden";
+}
+function setupGallery(images) {
+  const gallery = $("gallery"), track = $("galleryTrack");
+  gallery.hidden = !images.length;
+  track.innerHTML = images.map((src, i) =>
+    `<img src="${esc(src)}" alt="トレーラー画像 ${i + 1} / ${images.length}" loading="lazy">`).join("");
+  track.scrollLeft = 0;
+  const multi = images.length > 1;
+  $("galleryPrev").hidden = !multi;
+  $("galleryNext").hidden = !multi;
+  $("galleryCount").hidden = !multi;
+  $("galleryDots").innerHTML = multi
+    ? images.map((_, i) => `<button type="button" aria-label="${i + 1}枚目へ"></button>`).join("")
+    : "";
+  const update = () => {
+    const i = Math.min(images.length - 1,
+      Math.max(0, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+    $("galleryCount").textContent = `${i + 1} / ${images.length}`;
+    [...$("galleryDots").children].forEach((d, j) =>
+      d.setAttribute("aria-current", String(i === j)));
+  };
+  track.onscroll = update;
+  const go = (dir) => track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
+  $("galleryPrev").onclick = () => go(-1);
+  $("galleryNext").onclick = () => go(1);
+  [...$("galleryDots").children].forEach((d, i) =>
+    d.onclick = () => track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" }));
+  update();
 }
 function closeModal() { $("modal").hidden = true; document.body.style.overflow = ""; }
 

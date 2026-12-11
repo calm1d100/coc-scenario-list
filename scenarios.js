@@ -23,11 +23,11 @@ const SCENARIOS = [
     title: "ゴースト×刑事",
     author: "4.5トルコリラ / CALM",
     players: "2PL固定",
-    time: "3h×3話",
+    time: "9時間",
     stage: "現代日本シティ",
     skills: "各HOに記載あり",
     lost: "中",
-    tags: ["秘匿あり"],
+    tags: ["秘匿あり", "3章キャンペーン"],
     summary: "◆1話「陸へ上がった河童」\n◆2話「慌てる蟹は穴へ入れぬ」\n◆3話「鰐の空涙」",
     images: [
       "images/ghost-keiji.svg",

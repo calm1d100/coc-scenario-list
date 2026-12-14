@@ -62,7 +62,16 @@ const SCENARIOS = [
       "秘匿あり",
       "R18"
     ],
-    "link": "https://tl45.booth.pm/items/8918402"
+    "link": "https://tl45.booth.pm/items/8918402",
+    "images": [
+      "images/shinshin.svg",
+      "images/shinshin-2.svg",
+      "images/shinshin-3.svg",
+      "images/shinshin-4.svg",
+      "images/shinshin-5.svg"
+    ],
+    "skills": "オカルト・歴史",
+    "lost": "高"
   },
   {
     "title": "スターティング★オーバーヒート",

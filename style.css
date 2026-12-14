@@ -10,7 +10,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .site-header{padding-top:40px}
 h1{font-size:1.55rem;margin:0 0 6px;letter-spacing:.02em}
 .lead{color:var(--muted);margin:0 0 22px}
-.toolbar{display:flex;gap:10px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}
+.sort{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.9em;white-space:nowrap}
+.sort select{padding:11px 10px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font:inherit;cursor:pointer}
 .toolbar input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);
   border-radius:10px;background:#fff;color:var(--ink);font:inherit}
 .toolbar button,.clear{padding:11px 16px;border:1px solid var(--line);border-radius:10px;

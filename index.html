@@ -14,6 +14,17 @@
   <div class="toolbar">
     <input id="search" type="search" placeholder="シナリオ名・作者名で検索" aria-label="検索">
     <button id="filterToggle" type="button" aria-expanded="false">絞り込み<span id="filterBadge" class="badge" hidden></span></button>
+    <label class="sort">並び替え
+      <select id="sort" aria-label="並び替え">
+        <option value="added-asc">登録順（古い順）</option>
+        <option value="added-desc">登録順（新しい順）</option>
+        <option value="name">名前順</option>
+        <option value="time-asc">プレイ時間（短い順）</option>
+        <option value="time-desc">プレイ時間（長い順）</option>
+        <option value="players-asc">人数（少ない順）</option>
+        <option value="players-desc">人数（多い順）</option>
+      </select>
+    </label>
   </div>
   <div id="filterPanel" class="filter-panel" hidden>
     <div class="filter-group"><span class="filter-label">人数</span><div id="playerFilters" class="chips"></div></div>

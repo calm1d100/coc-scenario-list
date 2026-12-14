@@ -1,4 +1,4 @@
-const state = { query: "", players: new Set(), tags: new Set() };
+const state = { query: "", players: new Set(), tags: new Set(), sort: "added-asc" };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -54,8 +54,26 @@ function matches(s) {
   return true;
 }
 
+function timeHours(s) {
+  const m = String(s.time || "").match(/(\d+(?:\.\d+)?)/);
+  return m ? Number(m[1]) : null;
+}
+function sortList(list) {
+  const arr = [...list];
+  const byIndex = (a, b) => SCENARIOS.indexOf(a) - SCENARIOS.indexOf(b);
+  switch (state.sort) {
+    case "added-desc": return arr.reverse();
+    case "name": return arr.sort((a, b) => a.title.localeCompare(b.title, "ja") || byIndex(a, b));
+    case "time-asc": return arr.sort((a, b) => (timeHours(a) ?? Infinity) - (timeHours(b) ?? Infinity) || byIndex(a, b));
+    case "time-desc": return arr.sort((a, b) => (timeHours(b) ?? -Infinity) - (timeHours(a) ?? -Infinity) || byIndex(a, b));
+    case "players-asc": return arr.sort((a, b) => (playerRange(a)?.min ?? Infinity) - (playerRange(b)?.min ?? Infinity) || byIndex(a, b));
+    case "players-desc": return arr.sort((a, b) => (playerRange(b)?.min ?? -Infinity) - (playerRange(a)?.min ?? -Infinity) || byIndex(a, b));
+    default: return arr;
+  }
+}
+
 function render() {
-  const list = SCENARIOS.filter(matches);
+  const list = sortList(SCENARIOS.filter(matches));
   const active = state.players.size + state.tags.size;
   $("filterBadge").hidden = !active;
   $("filterBadge").textContent = active;
@@ -129,6 +147,7 @@ function setupGallery(images) {
 function closeModal() { $("modal").hidden = true; document.body.style.overflow = ""; }
 
 $("search").addEventListener("input", (e) => { state.query = e.target.value; render(); });
+$("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
 $("filterToggle").onclick = () => {
   const p = $("filterPanel"); p.hidden = !p.hidden;
   $("filterToggle").setAttribute("aria-expanded", String(!p.hidden));

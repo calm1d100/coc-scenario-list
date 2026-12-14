@@ -14,6 +14,11 @@ h1{font-size:1.55rem;margin:0 0 6px;letter-spacing:.02em}
 .sort{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.9em;white-space:nowrap}
 .sort select{padding:11px 10px;border:1px solid var(--line);border-radius:10px;
   background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+@media (max-width:640px){
+  .toolbar input{flex:1 1 100%}
+  .toolbar .sort{flex:1 1 auto}
+  .toolbar .sort select{flex:1;min-width:0}
+}
 .toolbar input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);
   border-radius:10px;background:#fff;color:var(--ink);font:inherit}
 .toolbar button,.clear{padding:11px 16px;border:1px solid var(--line);border-radius:10px;
